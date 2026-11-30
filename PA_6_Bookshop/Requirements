@@ -1,1 +1,526 @@
+MCON 141 — Programming Assignment: The Little Bookshop
+Two-week assignment | Estimated time: 8 hours | 100 points
 
+Build from scratch | Text-based Python | No Turtle
+
+Your Mission
+Congratulations! You are opening a small independent bookshop.
+
+Your shop needs a Python program that manages its collection of books, allows customers to select books, and keeps track of shopping baskets.
+
+You will build a complete, menu-driven Python program from scratch.
+
+Your program must use lists because the number of books changes as customers shop and the shopkeeper adds new titles.
+
+The challenge is to combine the Python concepts you have already learned into one organized, reliable program.
+
+Topics You May Use
+Functions, parameters, arguments, and return values
+
+if, elif, and else
+
+for and while loops
+
+break and continue
+
+try/except where appropriate
+
+Lists and list operations covered in class
+
+String operations
+
+Boolean expressions
+
+Input validation
+
+List operations permitted:
+
+Creating lists with []
+
+.append()
+
+.remove()
+
+.pop()
+
+.copy()
+
+len()
+
+Accessing elements by index, such as books[0]
+
+Membership testing with in and not in
+
+Traversing lists using for
+
+Do not use: dictionaries, classes, parallel lists, list comprehensions, slicing, sorting, files, or additional list methods not covered in class.
+
+Part 1 — Plan Before You Program
+Before writing your program, create a plan.
+
+Your planning must include:
+
+Pseudocode explaining the overall program flow.
+
+Pseudocode for the menu loop.
+
+A list of the functions you intend to create, including their parameters and return values.
+
+Pseudocode for how you will handle a customer completing a purchase.
+
+Place your pseudocode in comments near the beginning of your .py file.
+
+Recommended approach: Write your function definitions first, using pass as a placeholder.
+
+def show_books(books):
+    pass
+
+def add_book(books):
+    pass
+
+def main():
+    pass
+Then implement and test one function at a time.
+
+Part 2 — Starting Situation
+Your shop begins with the following books:
+
+books = ["Moonlight Tales", "Python Puzzles", "Garden Stories"]
+Create two additional empty lists:
+
+basket = []
+sales_history = []
+These lists have different responsibilities:
+
+books contains the titles currently available in the shop.
+
+basket contains the titles selected by the current customer.
+
+sales_history contains the titles of books purchased by all customers.
+
+A book title is simply a string.
+
+There are no prices, quantities, dictionaries, or additional data structures.
+
+A customer may purchase more than one copy of a title, so the basket may contain duplicates.
+
+Part 3 — Main Menu
+Repeatedly display the following menu until the shopkeeper chooses Exit:
+
+====================================
+        THE LITTLE BOOKSHOP
+====================================
+
+1. Display available books
+2. Add a new title to the shop
+3. Search for a book
+4. Add a book to the basket
+5. Remove a book from the basket
+6. View the basket
+7. Complete purchase
+8. View sales report
+9. Start a new customer
+10. Exit
+
+Enter your choice:
+Requirements:
+
+Use a while loop to keep the menu running.
+
+Use decisions to process menu selections.
+
+Invalid choices must produce a helpful message.
+
+The program must continue after invalid input.
+
+The menu must stop only when Exit is selected.
+
+You may process menu selections as strings.
+
+Part 4 — Managing the Bookshop
+Requirement 1: Display Available Books
+Display all titles with numbers beginning at 1.
+
+Example:
+
+AVAILABLE BOOKS
+
+1. Moonlight Tales
+2. Python Puzzles
+3. Garden Stories
+
+Total titles: 3
+Requirements:
+
+Use a for loop.
+
+Display each title with a number.
+
+Use len() to display the total number of titles.
+
+Handle an empty inventory.
+
+You may use enumerate() or a simple counter.
+
+Requirement 2: Add a New Title
+Ask the shopkeeper to enter a book title.
+
+Requirements:
+
+Reject empty or whitespace-only titles.
+
+Reject duplicate titles already in books.
+
+Exact case-sensitive matching is acceptable.
+
+Add valid titles using .append().
+
+Display a confirmation message.
+
+Requirement 3: Search for a Book
+Ask for a title and determine whether it is available.
+
+Use membership testing with in.
+
+If the title exists, display a confirmation message.
+
+If it does not exist, display a helpful message.
+
+An exact match is sufficient.
+
+Part 5 — Shopping Basket
+Requirement 4: Add a Book to the Basket
+Ask the customer which book they would like to purchase.
+
+Requirements:
+
+Verify that the title exists in books.
+
+If it exists, append the title to basket.
+
+If it does not exist, reject the request.
+
+Allow duplicate titles in the basket.
+
+For example:
+
+Basket:
+
+Moonlight Tales
+Python Puzzles
+Moonlight Tales
+This customer is purchasing three books, including two copies of Moonlight Tales.
+
+Adding a title to the basket does not remove it from the shop's list of available titles.
+
+Requirement 5: Remove a Book from the Basket
+Ask which title the customer would like to remove.
+
+Requirements:
+
+Verify that the title exists in basket.
+
+Use .remove() to remove one occurrence.
+
+If the title appears twice, only one copy should be removed.
+
+If the title is absent, display a helpful message.
+
+Do not allow the program to crash.
+
+Requirement 6: View the Basket
+Display every title currently in the basket.
+
+Also display the total number of books using len(basket).
+
+Example:
+
+YOUR SHOPPING BASKET
+
+1. Moonlight Tales
+2. Python Puzzles
+3. Moonlight Tales
+
+Total books: 3
+If the basket is empty, display an appropriate message.
+
+Part 6 — Complete a Purchase
+When the customer selects Complete Purchase, your program must:
+
+Check whether the basket is empty.
+
+If empty, explain that there is nothing to purchase.
+
+Otherwise, display a summary of the books being purchased.
+
+Display the number of books purchased.
+
+Add each purchased title to sales_history.
+
+Empty the customer's basket.
+
+Display a thank-you message.
+
+Important: The shop inventory must remain unchanged. Completing a purchase does not remove a title from books.
+
+Required List Practice
+Use a for loop to traverse the basket and .append() to record each purchased title in sales_history.
+
+To empty the basket, you may use a while loop and .pop().
+
+For example:
+
+while len(basket) > 0:
+    basket.pop()
+This removes one element at a time until the list is empty.
+
+Do not use .clear(), since it is not one of the list methods covered in today's lesson.
+
+Part 7 — Sales Report
+The bookshop owner wants to know what has been sold.
+
+Create a sales report displaying:
+
+The total number of books sold across all completed purchases.
+
+Every title in sales_history.
+
+The number of copies sold of a particular title, selected by the shopkeeper.
+
+Counting Copies
+Ask the shopkeeper to enter a title.
+
+Traverse sales_history with a for loop.
+
+Use an accumulator to count how many times the requested title appears.
+
+For example:
+
+SALES REPORT
+
+Total books sold: 6
+
+Moonlight Tales
+Python Puzzles
+Moonlight Tales
+Garden Stories
+Python Puzzles
+Moonlight Tales
+
+Enter a title to count: Moonlight Tales
+
+Copies sold: 3
+You must calculate the count using a loop.
+
+Do not use .count(), since we are practicing traversal and accumulators.
+
+If no purchases have been completed, display a helpful message.
+
+Part 8 — Start a New Customer
+Your bookshop should be able to serve multiple customers without restarting the program.
+
+When Start a New Customer is selected:
+
+Check whether the current basket contains books.
+
+If the basket is empty, confirm that the shop is ready for the next customer.
+
+If the basket contains books, ask whether the shopkeeper wants to discard the current basket.
+
+Accept yes or no, ignoring capitalization and surrounding whitespace.
+
+If the answer is yes, empty the basket.
+
+If the answer is no, preserve the basket.
+
+If the answer is invalid, ask again.
+
+Important: Starting a new customer must never erase books or sales_history.
+
+This requirement gives you practice with nested decisions, input validation, and loops.
+
+Part 9 — Function Design
+Your program must include at least eight functions, including main().
+
+Suggested functions:
+
+def show_books(books):
+    pass
+
+def add_book(books):
+    pass
+
+def search_book(books):
+    pass
+
+def add_to_basket(books, basket):
+    pass
+
+def remove_from_basket(basket):
+    pass
+
+def show_basket(basket):
+    pass
+
+def complete_purchase(basket, sales_history):
+    pass
+
+def show_sales_report(sales_history):
+    pass
+
+def start_new_customer(basket):
+    pass
+
+def main():
+    pass
+You may choose different function names.
+
+Function Requirements
+main() must create the three lists and coordinate the menu.
+
+Pass lists as arguments rather than using global variables.
+
+Each function should perform one clear task.
+
+Functions that modify lists may modify them directly.
+
+At least one function must return a useful value, such as a count or a Boolean result.
+
+Avoid unnecessary duplication of code.
+
+At the bottom of your program, call main().
+
+Part 10 — Required Testing
+Test your program carefully.
+
+The three original books appear correctly.
+
+Display numbers begin at 1.
+
+Adding a new title works.
+
+Duplicate inventory titles are rejected.
+
+Empty and whitespace-only titles are rejected.
+
+Searching finds an existing title.
+
+Searching handles a missing title.
+
+Available titles can be added to the basket.
+
+Unavailable titles are rejected.
+
+Duplicate titles are allowed in the basket.
+
+Removing one copy preserves another copy.
+
+Removing a missing title does not crash.
+
+An empty basket is displayed correctly.
+
+Completing a purchase records every purchased book.
+
+Completing a purchase empties the basket.
+
+Completing a purchase preserves the shop inventory.
+
+Sales history accumulates across multiple purchases.
+
+The sales report correctly counts repeated titles.
+
+The sales report handles no completed purchases.
+
+Starting a new customer can discard a basket.
+
+Choosing not to discard preserves the basket.
+
+Invalid yes/no responses are handled.
+
+Starting a new customer preserves sales history.
+
+Invalid menu selections do not terminate the program.
+
+Exit ends the program cleanly.
+
+Test normal cases, boundary cases, and unexpected input.
+
+Part 11 — Suggested Two-Week Work Schedule
+Total estimated time: 8 hours
+
+Stage	Target
+Planning, pseudocode, function layout	45 minutes
+Inventory display, adding, searching	1 hour 15 minutes
+Shopping basket functions	1 hour 30 minutes
+Completing purchases and sales history	1 hour 15 minutes
+Sales report and counting copies	1 hour
+New customer workflow and menu integration	1 hour
+Testing, debugging, documentation	1 hour 15 minutes
+Total	8 hours
+Week 1 — Build the Bookshop
+Focus on planning, the menu, inventory functions, and shopping basket operations.
+
+Week 2 — Manage Customers and Sales
+Complete the purchase workflow, sales history, sales report, and new-customer functionality. Test the complete program.
+
+Time Limit
+This assignment is designed for approximately eight hours of focused work, spread over two weeks.
+
+If you approach eight hours, submit your best working version and include a short comment explaining any unfinished functionality.
+
+Do not spend additional hours adding decorative features or functionality outside the requirements.
+
+Grading Rubric — 100 Points
+Criterion	Points
+Pseudocode, planning, and program structure	10
+List operations, membership, indexing, traversal, and mutation	25
+Inventory and basket functionality	20
+Purchase workflow and sales history	15
+Sales report and counting logic	10
+Functions, parameters, return values, and main()	10
+Input validation and edge cases	5
+Readability, indentation, and useful comments	5
+Total	100
+Submission Instructions
+Submit one Python .py file named:
+
+Lastname_LittleBookshop.py
+
+Upload the file to your Mod9 repository on GitHub, then submit the link in Canvas.
+
+Your file must contain:
+
+Pseudocode near the beginning of the file.
+
+All required function definitions.
+
+Your complete working program.
+
+Useful comments explaining important logic.
+
+No screenshots or separate reports are required.
+
+Final Advice
+Plan first. Code second. Test throughout.
+
+Start by designing your functions and writing their definitions with pass.
+
+Implement one function at a time and verify that it works before moving on.
+
+Remember:
+
+.append() adds an element.
+
+.remove() removes one matching element.
+
+.pop() removes an element by position, or the last element when no index is supplied.
+
+.copy() creates a shallow copy of a list.
+
+len() reports the number of elements.
+
+Lists can be modified inside functions without returning them.
+
+Rebinding a parameter to a new list is different from modifying the original list.
+
+Your goal is to demonstrate that you can independently design and build a complete program using the Python concepts we have studied.
